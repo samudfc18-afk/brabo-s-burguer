@@ -625,7 +625,8 @@
             const diaSemana = agora.getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sab
             const minutosAtuais = agora.getHours() * 60 + agora.getMinutes();
             const inicioExpediente = 18 * 60;      // 18:00 (1080 min)
-            const fimExpediente = 23 * 60 + 30;    // 23:30 (1410 min)
+            const ehFimDeSemana = (diaSemana === 5 || diaSemana === 6 || diaSemana === 0);
+            const fimExpediente = ehFimDeSemana ? (23 * 60 + 59) : (23 * 60 + 30); // Sex-Dom: 00:00 | Seg, Ter e Qui: 23:30
 
             const ehQuartaFeira = (diaSemana === 3);
             const dentroDoHorario = (minutosAtuais >= inicioExpediente && minutosAtuais <= fimExpediente);
@@ -875,7 +876,7 @@
 
         async function enviarPedido() {
             if (!lojaEstaAberta()) {
-                alert('A loja está fechada no momento! Nosso horário de funcionamento é de Seg a Dom (exceto Quarta) das 18h às 23h30.');
+                alert('Loja fechada no momento (Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00 | Fechado às quartas).');
                 return;
             }
 
