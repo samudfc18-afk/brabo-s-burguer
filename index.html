@@ -27,7 +27,7 @@
         <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <div>
                 <span class="text-xs text-gray-400 block">📍 Rua União, 280 - Santa Rita de Cássia</span>
-                <span class="text-[11px] text-amber-400/90 font-medium block">⏰ Seg, Ter, Qui, Sex, Sáb e Dom: 18h às 23h30</span>
+                <span class="text-[11px] text-amber-400/90 font-medium block">⏰ Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00</span>
             </div>
            <div id="status-loja" class="bg-amber-500/10 text-amber-400 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 border border-amber-500/20 flex-shrink-0">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Aberto
@@ -631,7 +631,7 @@
             const ehQuartaFeira = (diaSemana === 3);
             const dentroDoHorario = (minutosAtuais >= inicioExpediente && minutosAtuais <= fimExpediente);
 
-            return (!ehQuartaFeira && dentroDoHorario);
+            return (!ehQuartaFeira && dentroDoHorario
         }
 
         function verificarStatusLoja() {
