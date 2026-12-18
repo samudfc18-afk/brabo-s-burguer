@@ -35,7 +35,7 @@ def receber_pedido():
         return jsonify({
             "sucesso": False,
             "erro": "Loja fechada no momento (Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00 | Fechado às quartas)."
-
+}), 403
     dados = request.get_json()
     if not dados:
         return jsonify({"erro": "Dados inválidos"}), 400
