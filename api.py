@@ -17,7 +17,7 @@ def loja_esta_aberta():
 
     hora_atual = agora_br.time()
     abertura = time(18, 0)
-    fechamento = time(23, 30)
+    fechamento = time(23, 59, 59) if dia_semana in (4, 5, 6) else time(23, 30)
     return abertura <= hora_atual <= fechamento
 
 @app.route('/', methods=['GET'])
@@ -34,8 +34,7 @@ def receber_pedido():
     if not loja_esta_aberta():
         return jsonify({
             "sucesso": False,
-            "erro": "Loja fechada no momento (18h às 23h30, fechado às quartas)."
-        }), 403
+            "erro": "Loja fechada no momento (Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00 | Fechado às quartas)."
 
     dados = request.get_json()
     if not dados:
