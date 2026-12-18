@@ -11,7 +11,7 @@ pedidos_pendentes = []
 
 def loja_esta_aberta():
     agora_br = datetime.now(ZoneInfo("America/Sao_Paulo"))
-    # No Python: 0=Seg, 1=Ter, 2=Qua, 3=Qui, 4=Sex, 5=Sab, 6=Dom
+    dia_semana = agora_br.weekday() # No Python: 0=Seg, 1=Ter, 2=Qua, 3=Qui, 4=Sex, 5=Sab, 6=Dom
     if agora_br.weekday() == 2:
         return False
 
