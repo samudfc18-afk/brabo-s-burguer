@@ -27,7 +27,7 @@
         <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
             <div>
                 <span class="text-xs text-gray-400 block">📍 Rua União, 280 - Santa Rita de Cássia</span>
-                <span class="text-[11px] text-amber-400/90 font-medium block">⏰ Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00</span>
+                <span class="text-[11px] text-amber-400/90 font-medium block">⏰ Seg, Ter, Qui, Sex, Sáb e Dom: 18h às 23h30</span>
             </div>
            <div id="status-loja" class="bg-amber-500/10 text-amber-400 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 border border-amber-500/20 flex-shrink-0">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Aberto
@@ -531,10 +531,8 @@
                         <option value="10.00">Vila Acaba Mundo (+ R$ 10,00)</option>
                         <option value="12.00">Conjunto Santa Maria (+ R$ 12,00)</option>
                         <option value="15.00">Morro das Pedras (+ R$ 15,00)</option>
-                        <option value="15.00">Olhos d'Água (+ R$ 15,00)</option>
                     </select>
                 </div>
-                
 
                 <!-- Campo Endereço (Apenas para Entrega) -->
                 <div id="box-endereco" class="hidden">
@@ -627,8 +625,7 @@
             const diaSemana = agora.getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sab
             const minutosAtuais = agora.getHours() * 60 + agora.getMinutes();
             const inicioExpediente = 18 * 60;      // 18:00 (1080 min)
-            const ehFimDeSemana = (diaSemana === 5 || diaSemana === 6 || diaSemana === 0);
-            const fimExpediente = ehFimDeSemana ? (23 * 60 + 59) : (23 * 60 + 30); // Sex-Dom: 00:00 | Seg, Ter e Qui: 23:30
+            const fimExpediente = 23 * 60 + 30;    // 23:30 (1410 min)
 
             const ehQuartaFeira = (diaSemana === 3);
             const dentroDoHorario = (minutosAtuais >= inicioExpediente && minutosAtuais <= fimExpediente);
@@ -878,7 +875,7 @@
 
         async function enviarPedido() {
             if (!lojaEstaAberta()) {
-                alert('Loja fechada no momento (Seg, Ter e Qui: 18h às 23h30 | Sex, Sáb e Dom: 18h às 00h00 | Fechado às quartas).');
+                alert('A loja está fechada no momento! Nosso horário de funcionamento é de Seg a Dom (exceto Quarta) das 18h às 23h30.');
                 return;
             }
 
